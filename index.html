@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nividha & Sarthak's Wedding</title>
+    <link rel="icon" href="favicon.png" type="image/png">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Alex+Brush&family=Lato:wght@300;400&display=swap"
+        rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Lato', sans-serif;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        .background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background: url('couple.png') center/cover no-repeat;
+            filter: brightness(0.8);
+            z-index: 0;
+        }
+
+        @media (max-width: 768px) {
+            .background {
+                background: url('couple-mini1.png') center center no-repeat;
+                background-size: contain;
+                background-position: center center;
+                min-height: 100vh;
+            }
+        }
+
+        /* For landscape orientation on mobile */
+        @media (max-width: 768px) and (orientation: landscape) {
+            .background {
+                background-size: contain;
+                background-position: center center;
+            }
+        }
+
+        .overlay {
+            display: none;
+        }
+
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 2rem;
+            text-align: center;
+            z-index: 100;
+            background: rgba(128, 128, 128, 0.2);
+            backdrop-filter: blur(8px);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .couple-names {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: #2c2c2c;
+        }
+
+        .nav {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin-top: 1rem;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: #2c2c2c;
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+            padding: 0.5rem 1rem;
+            position: relative;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 1px;
+            background: #2c2c2c;
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+
+        .nav-link:hover::after {
+            width: 80%;
+        }
+
+        .main-content {
+            position: relative;
+            min-height: 100vh;
+            z-index: 1;
+        }
+
+        .hero {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            position: relative;
+            z-index: 1;
+            text-align: center;
+        }
+
+        .hero-text {
+            font-family: 'Alex Brush', cursive;
+            font-size: 4rem;
+            color: #fff;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .date {
+            font-family: 'Lato', sans-serif;
+            font-size: 1.2rem;
+            letter-spacing: 3px;
+            color: #fff;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
+        }
+
+        .section {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 8rem 2rem 4rem;
+            scroll-margin-top: 10rem;
+        }
+
+        .section-content {
+            max-width: 800px;
+            padding: 2rem;
+            text-align: center;
+            width: 100%;
+        }
+
+        .close-btn {
+            display: none;
+        }
+
+        @media (max-width: 768px) {
+            .nav {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .hero-text {
+                font-size: 2.5rem;
+            }
+
+            .couple-names {
+                font-size: 2rem;
+                margin-bottom: 0.5rem;
+            }
+
+            .header {
+                padding: 1.5rem;
+            }
+
+            .section {
+                padding: 7rem 1rem 3rem;
+                scroll-margin-top: 8rem;
+            }
+        }
+
+        /* Add these new styles for the invitation section */
+        .invitation-container {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            width: 100%;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .ceremony-card {
+            background: rgba(255, 255, 255, 0.95);
+            color: #800000;
+            padding: 2.5rem;
+            margin: 1.5rem 0;
+            position: relative;
+            transition: all 0.4s ease;
+            backdrop-filter: blur(10px);
+            overflow: hidden;
+        }
+
+        /* Unique border styles for each card */
+        .ceremony-card:nth-child(1) {
+            border-radius: 30px 5px 30px 5px;
+            border: 3px solid #FFD700;
+            border-left: 6px solid #DAA520;
+            box-shadow: -10px 10px 25px rgba(218, 165, 32, 0.2);
+            transform: rotate(-0.5deg);
+        }
+
+        .ceremony-card:nth-child(2) {
+            border-radius: 5px 30px 5px 30px;
+            border: 3px solid #FF6B9D;
+            border-right: 6px solid #C71585;
+            box-shadow: 10px 10px 25px rgba(255, 107, 157, 0.2);
+            transform: rotate(0.5deg);
+        }
+
+        .ceremony-card:nth-child(3) {
+            border-radius: 40px 10px 40px 10px;
+            border: 3px solid #FF8C00;
+            border-top: 6px solid #FF6347;
+            box-shadow: 0 15px 30px rgba(255, 140, 0, 0.2);
+            transform: rotate(-0.3deg);
+        }
+
+        .ceremony-card:nth-child(4) {
+            border-radius: 10px 35px 10px 35px;
+            border: 3px solid #9370DB;
+            border-bottom: 6px solid #8A2BE2;
+            box-shadow: -8px -8px 25px rgba(147, 112, 219, 0.2);
+            transform: rotate(0.4deg);
+        }
+
+        .ceremony-card:nth-child(5) {
+            border-radius: 25px 25px 5px 5px;
+            border: 3px solid #DC143C;
+            border-left: 6px solid #B22222;
+            border-right: 6px solid #B22222;
+            box-shadow: 0 12px 30px rgba(220, 20, 60, 0.25);
+            transform: rotate(-0.2deg);
+        }
+
+        /* Decorative corner elements */
+        .ceremony-card::before {
+            content: '❖';
+            position: absolute;
+            font-size: 1.5rem;
+            opacity: 0.15;
+            color: #800000;
+        }
+
+        .ceremony-card:nth-child(odd)::before {
+            top: 15px;
+            left: 15px;
+        }
+
+        .ceremony-card:nth-child(even)::before {
+            top: 15px;
+            right: 15px;
+        }
+
+        .ceremony-card::after {
+            content: '❖';
+            position: absolute;
+            font-size: 1.5rem;
+            opacity: 0.15;
+            color: #800000;
+        }
+
+        .ceremony-card:nth-child(odd)::after {
+            bottom: 15px;
+            right: 15px;
+        }
+
+        .ceremony-card:nth-child(even)::after {
+            bottom: 15px;
+            left: 15px;
+        }
+
+        .ceremony-card:hover {
+            transform: translateY(-8px) scale(1.02) rotate(0deg) !important;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2) !important;
+        }
+
+        .ceremony-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: #800000;
+            margin-bottom: 1.5rem;
+            position: relative;
+            padding-bottom: 1rem;
+        }
+
+        .ceremony-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 2px;
+            background: linear-gradient(to right, transparent, #2c2c2c, transparent);
+        }
+
+        .ceremony-time {
+            font-family: 'Lato', sans-serif;
+            font-size: 1.2rem;
+            color: #666;
+            margin-bottom: 1rem;
+            font-weight: 300;
+            letter-spacing: 1px;
+        }
+
+        .ceremony-details {
+            font-family: 'Lato', sans-serif;
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #556B2F;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .ceremony-icon {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #2c2c2c;
+        }
+
+        /* Scroll to bottom button */
+        .scroll-bottom-btn {
+            display: none;
+        }
+
+        /* Mobile responsiveness */
+        @media (max-width: 768px) {
+            .invitation-container {
+                gap: 1rem;
+            }
+
+            .ceremony-card {
+                padding: 1.5rem;
+            }
+
+            .ceremony-title {
+                font-size: 1.5rem;
+            }
+        }
+
+        /* Hamburger Menu Styles */
+        .hamburger {
+            display: none;
+            font-size: 2rem;
+            color: #2c2c2c;
+            cursor: pointer;
+            position: absolute;
+            left: 2rem;
+            top: 2rem;
+            z-index: 101;
+        }
+
+        /* Mobile Navigation Styles */
+        .mobile-nav {
+            display: flex;
+            flex-direction: column;
+            position: absolute;
+            top: 60px;
+            left: 2rem;
+            width: 250px;
+            background: rgba(255, 255, 255, 0.98);
+            padding: 1rem;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+            z-index: 101;
+            border-radius: 8px;
+            transform: translateY(-20px);
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.3s ease;
+        }
+
+        /* Show the mobile nav when active */
+        .mobile-nav.active {
+            transform: translateY(0);
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        /* Hide the mobile nav when not active */
+        .mobile-nav:not(.active) {
+            transform: translateY(-20px);
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .mobile-nav .nav-link {
+            margin: 0.5rem 0;
+            font-size: 1rem;
+            color: #2c2c2c;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .mobile-nav .nav-link:hover {
+            color: #000;
+        }
+
+        /* Show hamburger menu on mobile */
+        @media (max-width: 768px) {
+            .hamburger {
+                display: block;
+                left: 1.5rem;
+                top: 1.5rem;
+            }
+
+            .nav {
+                display: none;
+            }
+
+            .mobile-nav {
+                left: 1.5rem;
+            }
+        }
+
+        .background-cover {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-size: cover;
+            background-position: center;
+            filter: blur(8px);
+            z-index: 0;
+        }
+
+        .ceremony-icon,
+        .ceremony-title,
+        .ceremony-time,
+        .ceremony-details {
+            position: relative;
+            z-index: 1;
+        }
+
+        .ceremony-icon {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: #2c2c2c;
+            filter: drop-shadow(2px 2px 4px rgba(0, 0, 0, 0.1));
+        }
+    </style>
+</head>
+
+<body>
+    <div class="background"></div>
+
+    <header class="header">
+        <h1 class="couple-names">Nividha & Sarthak</h1>
+        <nav class="nav">
+            <a href="#about" class="nav-link">About Us</a>
+            <a href="#invitation" class="nav-link">Invitation</a>
+            <a href="#location" class="nav-link">Location</a>
+            <a href="#rsvp" class="nav-link">Acknowledgement</a>
+        </nav>
+
+        <!-- Hamburger Menu Icon -->
+        <div class="hamburger" id="hamburger">
+            &#9776; <!-- This is the hamburger icon -->
+        </div>
+
+        <!-- Mobile Navigation Menu -->
+        <nav class="mobile-nav" id="mobileNav">
+            <a href="#about" class="nav-link">About Us</a>
+            <a href="#invitation" class="nav-link">Invitation</a>
+            <a href="#location" class="nav-link">Location</a>
+            <a href="#rsvp" class="nav-link">Acknowledgement</a>
+        </nav>
+    </header>
+
+    <main class="main-content">
+        <div class="hero" id="home">
+            <h2 class="hero-text">Two hearts,<br>one journey.</h2>
+            <p class="date">JANUARY 25, 2026</p>
+        </div>
+
+        <section id="about" class="section">
+            <div class="section-content">
+                <h2 class="ceremony-title">Our Story</h2>
+                <p class="ceremony-details">
+                    What started as a chance meeting in October 2025 blossomed into something beautiful.
+                    Our journey took a special turn on December 6, 2025, when we got engaged and promised
+                    to walk hand in hand forever.
+                </p>
+            </div>
+        </section>
+
+        <section id="invitation" class="section">
+            <div class="section-content">
+                <div class="invitation-container">
+                    <div class="ceremony-card">
+                        <div class="ceremony-icon">📜</div>
+                        <h3 class="ceremony-title">Nimantran Lekhan</h3>
+                        <p class="ceremony-time">January 23, 2026 • 7:30 AM Onwards</p>
+                        <p class="ceremony-details">
+                            Join us for the sacred Kankotri Lekhan ceremony as we inscribe our wedding
+                            invitation with prayers and blessings, marking the beautiful beginning of our
+                            wedding festivities.
+                        </p>
+                        <p class="ceremony-details" style="margin-top: 1rem; font-size: 0.95rem; color: #666;">
+                            <strong>Venue:</strong> <a href="https://maps.app.goo.gl/b6p6BuTnbA88d4aW9" target="_blank"
+                                style="color: #2c2c2c; text-decoration: underline;">Griha Mangala
+                                Sthal</a><br>
+                            3, Rushi Bunglows - 2, Near Sudama Chowk Firestation, Mota Varachha, Surat
+                        </p>
+                    </div>
+
+                    <div class="ceremony-card">
+                        <div class="ceremony-icon">🌺</div>
+                        <h3 class="ceremony-title">Henna Bliss</h3>
+                        <p class="ceremony-time">January 23, 2026 • 12:00 PM Onwards</p>
+                        <p class="ceremony-details">
+                            Celebrate with us as intricate henna designs adorn the bride's hands,
+                            each pattern symbolizing love, joy, and the promise of new beginnings.
+                        </p>
+                        <p class="ceremony-details" style="margin-top: 1rem; font-size: 0.95rem; color: #666;">
+                            <strong>Venue:</strong> <a href="https://maps.app.goo.gl/b6p6BuTnbA88d4aW9" target="_blank"
+                                style="color: #2c2c2c; text-decoration: underline;">Griha Mangala
+                                Sthal</a><br>
+                            3, Rushi Bunglows - 2, Near Sudama Chowk Firestation, Mota Varachha, Surat
+                        </p>
+                    </div>
+
+                    <div class="ceremony-card">
+                        <div class="ceremony-icon">🕉️</div>
+                        <h3 class="ceremony-title">Shubh Mahurat</h3>
+                        <p class="ceremony-time">January 24, 2026 • 7:30 AM Onwards</p>
+                        <p class="ceremony-details">
+                            Join us for the sacred Ganesh Sthapana ceremony, where we invoke divine
+                            blessings and seek the removal of obstacles as we prepare for the auspicious
+                            wedding ahead.
+                        </p>
+                        <p class="ceremony-details" style="margin-top: 1rem; font-size: 0.95rem; color: #666;">
+                            <strong>Venue:</strong> <a href="https://maps.app.goo.gl/ZQJscj7dpfbmGc3d8" target="_blank"
+                                style="color: #2c2c2c; text-decoration: underline;">Shivansh Farm</a><br>
+                            Ananddhara 3 Chowk, Behind Ratnadeep Farm, Mota Varachha, Surat
+                        </p>
+                    </div>
+
+                    <div class="ceremony-card">
+                        <div class="ceremony-icon">💃</div>
+                        <h3 class="ceremony-title">Raas Raatri</h3>
+                        <p class="ceremony-time">January 24, 2026 • 8:00 PM Onwards</p>
+                        <p class="ceremony-details">
+                            Let's dance the night away! Join us for a vibrant evening of Garba, Sangeet,
+                            and celebration as we come together to honor love, laughter, and the magic of
+                            this special union.
+                        </p>
+                        <p class="ceremony-details" style="margin-top: 1rem; font-size: 0.95rem; color: #666;">
+                            <strong>Venue:</strong> <a href="https://maps.app.goo.gl/ZQJscj7dpfbmGc3d8" target="_blank"
+                                style="color: #2c2c2c; text-decoration: underline;">Shivansh Farm</a><br>
+                            Ananddhara 3 Chowk, Behind Ratnadeep Farm, Mota Varachha, Surat
+                        </p>
+                    </div>
+
+                    <div class="ceremony-card">
+                        <div class="ceremony-icon">💑</div>
+                        <h3 class="ceremony-title">Anant Bandhan</h3>
+                        <p class="ceremony-time">January 25, 2026 • 6:00 PM Onwards</p>
+                        <p class="ceremony-details">
+                            We invite you to witness the most sacred moment of our lives as we take seven
+                            vows around the holy fire, promising to be each other's companion through
+                            every lifetime. Your presence will bless our union.
+                        </p>
+                        <p class="ceremony-details" style="margin-top: 1rem; font-size: 0.95rem; color: #666;">
+                            <strong>Venue:</strong> <a href="https://maps.app.goo.gl/ZQJscj7dpfbmGc3d8" target="_blank"
+                                style="color: #2c2c2c; text-decoration: underline;">Shivansh
+                                Farm</a><br>
+                            Ananddhara 3 Chowk, Behind Ratnadeep Farm, Mota Varachha, Surat
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="location" class="section">
+            <div class="section-content">
+                <h2 class="ceremony-title">Venue Details</h2>
+                <p class="ceremony-details" style="margin-bottom: 2rem;">
+                    <strong style="font-size: 1.3rem; color: #800000;">Shivansh Farm</strong><br>
+                    Ananddhara 3 Chowk, Behind Ratnadeep Farm<br>
+                    Mota Varachha, Surat<br><br>
+                    <a href="https://maps.app.goo.gl/ZQJscj7dpfbmGc3d8" target="_blank"
+                        style="color: #2c2c2c; text-decoration: underline; font-weight: 500;">Get Directions to Shivansh
+                        Farm</a>
+                </p>
+                <p class="ceremony-details" style="padding-top: 2rem; border-top: 1px solid rgba(0,0,0,0.1);">
+                    <strong style="font-size: 1.1rem; color: #800000;">For Events on January 23rd:</strong><br>
+                    <a href="https://maps.app.goo.gl/b6p6BuTnbA88d4aW9" target="_blank"
+                        style="color: #2c2c2c; text-decoration: underline; font-weight: 500;">Griha Mangala
+                        Sthal</a><br>
+                    3, Rushi Bunglows -2<br>
+                    Near Sudama Chowk Firestation<br>
+                    Mota Varachha, Surat - 394101
+                </p>
+            </div>
+        </section>
+
+        <section id="rsvp" class="section">
+            <div class="section-content">
+                <h2 class="ceremony-title">Let Us Know Your Plans</h2>
+                <p class="ceremony-details">
+                    The Italiya Family cordially invites you to celebrate with us!<br>
+                    Kindly reply to this whatsapp message with your presence or absence.<br><br>
+                    <a href="https://wa.me/918866009374?text=Yes%2C%20I%20will%20attend%20the%20wedding" target="_blank"
+                        style="color: #2c2c2c; text-decoration: underline;">RSVP via WhatsApp</a>
+                </p>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const navLinks = document.querySelectorAll('.nav-link');
+            const hamburger = document.getElementById('hamburger');
+            const mobileNav = document.getElementById('mobileNav');
+
+            // Smooth scroll to section
+            navLinks.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const targetId = link.getAttribute('href').substring(1);
+                    const targetSection = document.getElementById(targetId);
+
+                    if (targetSection) {
+                        targetSection.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+
+                    // Close mobile menu if open
+                    if (mobileNav.classList.contains('active')) {
+                        mobileNav.classList.remove('active');
+                    }
+                });
+            });
+
+            // Toggle mobile navigation
+            hamburger.addEventListener('click', (event) => {
+                event.stopPropagation();
+                mobileNav.classList.toggle('active');
+            });
+
+            // Close mobile nav when clicking outside
+            document.addEventListener('click', (event) => {
+                if (!hamburger.contains(event.target) && !mobileNav.contains(event.target)) {
+                    mobileNav.classList.remove('active');
+                }
+            });
+
+            // Prevent clicks within the menu from closing it
+            mobileNav.addEventListener('click', (event) => {
+                event.stopPropagation();
+            });
+        });
+    </script>
+</body>
+
+</html>
